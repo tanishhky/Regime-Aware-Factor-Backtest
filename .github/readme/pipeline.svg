@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="Regime-Aware pipeline">
+<title>Regime-Aware pipeline</title>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 2.2s cubic-bezier(.3,.7,.2,1) both; }
+  .grow { transform-box: fill-box; transform-origin: 0% 50%; animation: grow 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .growy { transform-box: fill-box; transform-origin: 50% 100%; animation: growy 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .fade { animation: fade 1.2s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .draw, .grow, .growy, .fade { animation: none; } }
+</style>
+
+<g class="fade" style="animation-delay:0.00s">
+<rect x="0.5" y="0.5" width="215.0" height="150" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="18.0" y="0.5" width="180.0" height="3" fill="#BF8A24"/>
+<text x="18.0" y="34" class="mono" font-size="12" letter-spacing="1.5" fill="#7D7790">01</text>
+<text x="46.0" y="34" class="mono" font-size="14.5" font-weight="600" letter-spacing="1" fill="#F3EDE2">FILINGS</text>
+<text x="18.0" y="66.0" class="sans" font-size="13.5" fill="#B4ADC3">Fundamentals from</text>
+<text x="18.0" y="85.5" class="sans" font-size="13.5" fill="#B4ADC3">ChronoFund, visible from the</text>
+<text x="18.0" y="105.0" class="sans" font-size="13.5" fill="#B4ADC3">SEC acceptance time only.</text>
+</g>
+<path d="M226.0,67.2 L235.0,75.2 L226.0,83.2" fill="none" stroke="#8B8799" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="fade" style="animation-delay:0.15s">
+<rect x="246.5" y="0.5" width="215.0" height="150" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="264.0" y="0.5" width="180.0" height="3" fill="#8B7CF6"/>
+<text x="264.0" y="34" class="mono" font-size="12" letter-spacing="1.5" fill="#7D7790">02</text>
+<text x="292.0" y="34" class="mono" font-size="14.5" font-weight="600" letter-spacing="1" fill="#F3EDE2">RANK</text>
+<text x="264.0" y="66.0" class="sans" font-size="13.5" fill="#B4ADC3">ROIC, leverage aversion,</text>
+<text x="264.0" y="85.5" class="sans" font-size="13.5" fill="#B4ADC3">FCF margin and revenue</text>
+<text x="264.0" y="105.0" class="sans" font-size="13.5" fill="#B4ADC3">growth, smoothed by EWMA.</text>
+</g>
+<path d="M472.0,67.2 L481.0,75.2 L472.0,83.2" fill="none" stroke="#8B8799" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="fade" style="animation-delay:0.30s">
+<rect x="492.5" y="0.5" width="215.0" height="150" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="510.0" y="0.5" width="180.0" height="3" fill="#E06A8A"/>
+<text x="510.0" y="34" class="mono" font-size="12" letter-spacing="1.5" fill="#7D7790">03</text>
+<text x="538.0" y="34" class="mono" font-size="14.5" font-weight="600" letter-spacing="1" fill="#F3EDE2">REGIME</text>
+<text x="510.0" y="66.0" class="sans" font-size="13.5" fill="#B4ADC3">Four-state HMM refit</text>
+<text x="510.0" y="85.5" class="sans" font-size="13.5" fill="#B4ADC3">walk-forward on SPY data</text>
+<text x="510.0" y="105.0" class="sans" font-size="13.5" fill="#B4ADC3">up to the day before.</text>
+</g>
+<path d="M718.0,67.2 L727.0,75.2 L718.0,83.2" fill="none" stroke="#8B8799" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="fade" style="animation-delay:0.45s">
+<rect x="738.5" y="0.5" width="215.0" height="150" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="756.0" y="0.5" width="180.0" height="3" fill="#4F8DE8"/>
+<text x="756.0" y="34" class="mono" font-size="12" letter-spacing="1.5" fill="#7D7790">04</text>
+<text x="784.0" y="34" class="mono" font-size="14.5" font-weight="600" letter-spacing="1" fill="#F3EDE2">TRADE</text>
+<text x="756.0" y="66.0" class="sans" font-size="13.5" fill="#B4ADC3">Rank-driven entries and</text>
+<text x="756.0" y="85.5" class="sans" font-size="13.5" fill="#B4ADC3">trims, regime-scaled</text>
+<text x="756.0" y="105.0" class="sans" font-size="13.5" fill="#B4ADC3">spreads, delisting penalty.</text>
+</g>
+<path d="M964.0,67.2 L973.0,75.2 L964.0,83.2" fill="none" stroke="#8B8799" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="fade" style="animation-delay:0.60s">
+<rect x="984.5" y="0.5" width="215.0" height="150" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="1002.0" y="0.5" width="180.0" height="3" fill="#BF8A24"/>
+<text x="1002.0" y="34" class="mono" font-size="12" letter-spacing="1.5" fill="#7D7790">05</text>
+<text x="1030.0" y="34" class="mono" font-size="14.5" font-weight="600" letter-spacing="1" fill="#F3EDE2">ATTRIBUTE</text>
+<text x="1002.0" y="66.0" class="sans" font-size="13.5" fill="#B4ADC3">Fama-French five-factor</text>
+<text x="1002.0" y="85.5" class="sans" font-size="13.5" fill="#B4ADC3">regression on daily excess</text>
+<text x="1002.0" y="105.0" class="sans" font-size="13.5" fill="#B4ADC3">returns, by sub-period.</text>
+</g>
+<rect x="1" y="168" width="1198" height="46" rx="8" fill="#13111C" stroke="#BF8A24" stroke-opacity="0.7" stroke-dasharray="6 4"/>
+<text x="22" y="196" class="mono" font-size="13.5" fill="#D9B46A" xml:space="preserve"><tspan font-weight="700">NO LOOKAHEAD</tspan>    <tspan fill="#B4ADC3">ranks move only when a filing is public; the HMM never sees day t</tspan></text>
+</svg>

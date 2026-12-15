@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-label="Regime-Aware Factor Backtest key results">
+<title>Regime-Aware Factor Backtest key results</title>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 2.2s cubic-bezier(.3,.7,.2,1) both; }
+  .grow { transform-box: fill-box; transform-origin: 0% 50%; animation: grow 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .growy { transform-box: fill-box; transform-origin: 50% 100%; animation: growy 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .fade { animation: fade 1.2s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .draw, .grow, .growy, .fade { animation: none; } }
+</style>
+
+<g class="fade" style="animation-delay:0.00s">
+<rect x="0.5" y="0.5" width="287.0" height="149" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="0.5" y="22" width="3.5" height="44" fill="#BF8A24"/>
+<text x="24.0" y="62" class="mono" font-size="28" font-weight="600" letter-spacing="-0.5" fill="#F3EDE2">8.37% → -3.44%</text>
+<text x="24.0" y="94" class="sans" font-size="15" fill="#B4ADC3">five-factor alpha, 2008-17 then</text>
+<text x="24.0" y="114" class="sans" font-size="15" fill="#B4ADC3">2017-26, net of fees</text>
+<text x="24.0" y="138" class="mono" font-size="11.5" fill="#7D7790">p = 0.006, then p = 0.435</text>
+</g>
+<g class="fade" style="animation-delay:0.12s">
+<rect x="304.5" y="0.5" width="287.0" height="149" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="304.5" y="22" width="3.5" height="44" fill="#8B7CF6"/>
+<text x="328.0" y="62" class="mono" font-size="38" font-weight="600" letter-spacing="-0.5" fill="#F3EDE2">2.42%</text>
+<text x="328.0" y="94" class="sans" font-size="15" fill="#B4ADC3">full-period alpha, not significant</text>
+<text x="328.0" y="132" class="mono" font-size="11.5" fill="#7D7790">t = 0.91, p = 0.365</text>
+</g>
+<g class="fade" style="animation-delay:0.24s">
+<rect x="608.5" y="0.5" width="287.0" height="149" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="608.5" y="22" width="3.5" height="44" fill="#E06A8A"/>
+<text x="632.0" y="62" class="mono" font-size="38" font-weight="600" letter-spacing="-0.5" fill="#F3EDE2">0.85</text>
+<text x="632.0" y="94" class="sans" font-size="15" fill="#B4ADC3">market beta: the edge over SPY is</text>
+<text x="632.0" y="114" class="sans" font-size="15" fill="#B4ADC3">beta and a small-cap tilt</text>
+<text x="632.0" y="138" class="mono" font-size="11.5" fill="#7D7790">SMB loading 0.18</text>
+</g>
+<g class="fade" style="animation-delay:0.36s">
+<rect x="912.5" y="0.5" width="287.0" height="149" rx="12" fill="#13111C" stroke="rgba(255,255,255,0.09)"/>
+<rect x="912.5" y="22" width="3.5" height="44" fill="#4F8DE8"/>
+<text x="936.0" y="62" class="mono" font-size="24" font-weight="600" letter-spacing="-0.5" fill="#F3EDE2">-39.7% vs -51.5%</text>
+<text x="936.0" y="94" class="sans" font-size="15" fill="#B4ADC3">maximum drawdown vs SPY,</text>
+<text x="936.0" y="114" class="sans" font-size="15" fill="#B4ADC3">2008-2026</text>
+<text x="936.0" y="138" class="mono" font-size="11.5" fill="#7D7790">Sharpe 0.61 vs 0.57</text>
+</g>
+</svg>
