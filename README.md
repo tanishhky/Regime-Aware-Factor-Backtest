@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/static/v1?label=backtest&message=2008%20to%202026&color=2A2140&labelColor=0B0A11&style=flat-square" alt="Backtest 2008 to 2026">
   <img src="https://img.shields.io/static/v1?label=returns&message=net%20of%202%2F15%20fees&color=2A2140&labelColor=0B0A11&style=flat-square" alt="Net of 2 and 15 fees">
   <img src="https://img.shields.io/static/v1?label=finding&message=alpha%20decay&color=7A1838&labelColor=0B0A11&style=flat-square" alt="Finding: alpha decay">
+  <img src="https://img.shields.io/static/v1?label=license&message=MIT&color=2A2140&labelColor=0B0A11&style=flat-square" alt="MIT">
   <a href="https://www.tanishkyadav.me/projects/regime-aware"><img src="https://img.shields.io/static/v1?label=project%20page&message=tanishkyadav.me&color=BF8A24&labelColor=0B0A11&style=flat-square" alt="Project page"></a>
 </p>
 
@@ -211,6 +212,10 @@ Regime-Aware-Factor-Backtest/
 A short write-up of this study is in the repository as a working paper (`paper/paper_regime_aware_backtest.pdf`; not peer reviewed).
 
 Dependencies: pandas, numpy, yfinance, matplotlib, hmmlearn, scikit-learn, statsmodels, pandas-datareader, scipy, tqdm.
+
+## License
+
+Code: [MIT](LICENSE). Cached data come from SEC EDGAR, Yahoo Finance and the Kenneth R. French Data Library and stay under those sources' terms.
 
 <br>
 
