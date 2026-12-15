@@ -1,319 +1,217 @@
 <p align="center">
-  <h1 align="center">Regime-Aware Factor Backtest</h1>
-  <p align="center">
-    <strong>A point-in-time clean, bias-free quantitative equity strategy</strong><br/>
-    Walk-forward HMM regime detection · SEC filing-gated fundamentals · Fama-French 5-Factor attribution
-  </p>
+  <a href="https://www.tanishkyadav.me/projects/regime-aware"><img src=".github/readme/banner.svg" width="100%" alt="Regime-Aware Factor Backtest. A walk-forward, regime-switching fundamental strategy on point-in-time data, 2008 to 2026. Its five-factor alpha was significant to 2017 and decayed after."></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.10+-blue?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/backtest-2008--2026-green" alt="Period">
-  <img src="https://img.shields.io/badge/bias-zero%20lookahead-red" alt="Bias">
-  <img src="https://img.shields.io/badge/finding-alpha%20decay%20(sig%202008--17%2C%20n.s.%20after)-orange" alt="Finding">
-  <img src="https://img.shields.io/badge/returns-net%20of%202--and--15%20fees-lightgrey" alt="Fees">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="License">
+  <a href="https://github.com/tanishhky/Regime-Aware-Factor-Backtest/actions/workflows/tests.yml"><img src="https://github.com/tanishhky/Regime-Aware-Factor-Backtest/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/static/v1?label=python&message=3.10%2B&color=2A2140&labelColor=0B0A11&style=flat-square" alt="Python 3.10+">
+  <img src="https://img.shields.io/static/v1?label=backtest&message=2008%20to%202026&color=2A2140&labelColor=0B0A11&style=flat-square" alt="Backtest 2008 to 2026">
+  <img src="https://img.shields.io/static/v1?label=returns&message=net%20of%202%2F15%20fees&color=2A2140&labelColor=0B0A11&style=flat-square" alt="Net of 2 and 15 fees">
+  <img src="https://img.shields.io/static/v1?label=finding&message=alpha%20decay&color=7A1838&labelColor=0B0A11&style=flat-square" alt="Finding: alpha decay">
+  <a href="https://www.tanishkyadav.me/projects/regime-aware"><img src="https://img.shields.io/static/v1?label=project%20page&message=tanishkyadav.me&color=BF8A24&labelColor=0B0A11&style=flat-square" alt="Project page"></a>
 </p>
 
-<p align="center"><strong>Project page:</strong> <a href="https://www.tanishkyadav.me/projects/regime-aware">tanishkyadav.me/projects/regime-aware</a></p>
+<p align="center">
+  <b><a href="https://www.tanishkyadav.me/projects/regime-aware">Project page</a></b> ·
+  <a href="./paper/paper_regime_aware_backtest.pdf">Working paper (PDF)</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#known-limitations">Limitations</a>
+</p>
 
----
+A deliberately bias-free equity backtest, with point-in-time SEC-gated fundamentals, walk-forward HMM regimes, no look-ahead and realistic 2-and-15 hedge-fund fees, built to ask an honest question and report the honest answer.
 
-## What this is
+## The finding: alpha decay
 
-A deliberately **bias-free** equity backtest — point-in-time SEC-gated fundamentals,
-walk-forward HMM regimes, zero look-ahead, realistic 2-and-15 hedge-fund fees — built
-to ask an honest question and report the honest answer.
+A leverage-averse, regime-aware fundamental strategy earned a statistically significant Fama-French five-factor alpha of **8.37% a year (p = 0.006) in 2008-2017**, which **decayed to -3.4% a year (not significant) in 2017-2026**. Over the full 2008-2026 window the alpha is **insignificant: 2.42%, t = 0.91, p = 0.365**. The strategy's net-of-fee edge over SPY (Sharpe 0.61 vs 0.57, maximum drawdown -39.7% vs -51.5%) is explained by its **market beta (0.85)** and a **small-cap tilt (SMB 0.18)**, not by residual alpha. The contribution is the bias-free method and the honest attribution, not a headline return.
 
-**The finding: alpha decay.** A leverage-averse, regime-aware fundamental strategy
-earned statistically significant Fama-French 5-factor alpha of **8.37%/yr (p=0.006)**
-in **2008–2017**, which **fully decayed to −3.4%/yr (not significant)** in **2017–2026**.
-Over the full 2008–2026 window the FF5 alpha is **insignificant (2.42%, t=0.91,
-p=0.365)**. The strategy's net-of-fee edge over SPY (Sharpe 0.61 vs 0.57, max drawdown
-−39.7% vs −51.5%) is explained by its **market beta (0.85)** and a **small-cap tilt
-(SMB 0.18)** — *not* by residual alpha. The contribution here is the bias-free
-methodology and the honest attribution, not a headline return.
+<p align="center"><img src=".github/readme/stats.svg" width="100%" alt="Key results: five-factor alpha 8.37% in 2008-17 then -3.44% in 2017-26; full-period alpha 2.42%, not significant; market beta 0.85; maximum drawdown -39.7% vs -51.5% for SPY."></p>
 
-> Numbers below reproduce exactly from `results/metrics.json` via `regime_aware_backtest.py`.
+Numbers reproduce exactly from `results/metrics.json` via `regime_aware_backtest.py`.
 
-## Performance Summary (2008–2026)
+### Performance, 2008-2026
 
-| Metric | Strategy | SPY Benchmark | Δ |
+| Metric | Strategy | SPY | Difference |
 |:---|---:|---:|---:|
-| **Total Return** | **763.0%** | 592.4% | +170.6% |
-| **Annual Return** | **12.73%** | 11.36% | +1.37% |
-| **Sharpe Ratio** | **0.61** | 0.57 | +0.04 |
-| **Max Drawdown** | **-39.74%** | -51.48% | **+11.74%** |
-| **Volatility** | 20.82% | 19.89% | +0.93% |
+| Total return | **763.0%** | 592.4% | +170.6 pts |
+| Annual return | **12.73%** | 11.36% | +1.37 pts |
+| Sharpe ratio | **0.61** | 0.57 | +0.04 |
+| Maximum drawdown | **-39.74%** | -51.48% | +11.74 pts |
+| Volatility | 20.82% | 19.89% | +0.93 pts |
 
-> All returns are **net of fees**: 2% annual management fee (monthly on AUM) + 15% performance fee (quarterly, high-water mark). Set both to `0.0` in `config.py` for gross-of-fee results.
+All returns are **net of fees**: a 2% annual management fee (monthly on AUM) and a 15% performance fee (quarterly, high-water mark). Set both to `0.0` in `config.py` for gross-of-fee results.
 
 <details>
-<summary><strong>📊 Full Fee Breakdown</strong></summary>
+<summary><b>Fee breakdown</b></summary>
 
-| Fee Component | Total |
+| Fee component | Total |
 |:---|---:|
-| Transaction Costs | $60.0M |
-| Management Fees (2% PA) | $1,003.8M |
-| Performance Fees (15% HWM) | $1,007.9M |
-| **Total All Costs** | **$2,071.7M** |
+| Transaction costs | $60.0M |
+| Management fees (2% a year) | $1,003.8M |
+| Performance fees (15% over the high-water mark) | $1,007.9M |
+| **Total costs** | **$2,071.7M** |
 
-*Initial capital: $500M. 230 total trades over 18 years.*
+Initial capital $500M; 230 trades over 18 years.
 
 </details>
 
-### Equity Curve & Drawdown
+<p align="center"><img src="results/backtest_results.png" width="100%" alt="Equity curve of the strategy against SPY, net of fees"></p>
+<p align="center"><img src="results/drawdown_analysis.png" width="100%" alt="Drawdowns of the strategy against SPY"></p>
 
-![Backtest Results](results/backtest_results.png)
-![Drawdown Analysis](results/drawdown_analysis.png)
+## Five-factor attribution
 
----
-
-## Fama-French 5-Factor Attribution
-
-OLS regression on daily excess returns decomposes performance into systematic factor exposures and residual alpha.
+OLS regression on daily excess returns splits performance into factor exposures and residual alpha.
 
 | Factor | Loading | Interpretation |
 |:---|---:|:---|
-| **Alpha (Annualized, full)** | **2.42%** | Net-of-fee residual, **not significant** (t=0.91, p=0.365) |
-| **Alpha (First Half, 2008–17)** | **8.37%** | Net-of-fee, t=2.73, **p=0.006** ✱✱ — decays after (see below) |
-| Market (Mkt-RF) | 0.85 | Defensive beta (<1.0) |
-| Size (SMB) | 0.18 | Moderate small-cap tilt |
-| Value (HML) | -0.09 | Negligible |
-| Quality (RMW) | 0.06 | Slight positive quality loading |
-| Investment (CMA) | -0.08 | Negligible |
-| **R²** | **0.71** | Five factors explain 71% of variance |
-
-### Sub-Period Robustness
+| **Alpha, full period (annualized)** | **2.42%** | net-of-fee residual, **not significant** (t = 0.91, p = 0.365) |
+| **Alpha, 2008-2017** | **8.37%** | net of fees, t = 2.73, p = 0.006; decays after (below) |
+| Market (Mkt-RF) | 0.85 | defensive beta, below 1 |
+| Size (SMB) | 0.18 | moderate small-cap tilt |
+| Value (HML) | -0.09 | negligible |
+| Profitability (RMW) | 0.06 | slight quality loading |
+| Investment (CMA) | -0.08 | negligible |
+| **R²** | **0.71** | five factors explain 71% of the variance |
 
 | Period | Alpha | t-stat | p-value | Sharpe |
 |:---|---:|---:|---:|---:|
-| **First Half (2008–2017)** | 8.37% | 2.73 | **0.006** | 0.84 |
-| **Second Half (2017–2026)** | -3.44% | -0.78 | 0.435 | 0.41 |
+| **2008-2017** | 8.37% | 2.73 | **0.006** | 0.84 |
+| **2017-2026** | -3.44% | -0.78 | 0.435 | 0.41 |
 
-The alpha was concentrated in the post-GFC period when the leverage-aversion premium was strongest. As low-leverage quality became a more crowded factor, marginal alpha compressed — consistent with factor lifecycle theory.
+The alpha sat in the post-crisis years, when the leverage-aversion premium was strongest. As low-leverage quality became a more crowded factor, the marginal alpha compressed, as factor lifecycle theory would predict.
 
-### Adaptive Response to Decay
+### Responding to the decay
 
-The decay is not just diagnosed — the codebase ships adaptive overlays (`adaptive_engine.py`, behind config flags) that *respond* to it. Running each over the full 2008–2026 path versus the static baseline:
+The codebase ships adaptive overlays (`adaptive_engine.py`, behind config flags) that respond to the decay. Each run over the full 2008-2026 path, against the static baseline:
 
-| Config | Ann. Return | Sharpe | Max DD | 2nd-half α | 2nd-half Sharpe |
+| Config | Ann. return | Sharpe | Max DD | 2nd-half α | 2nd-half Sharpe |
 |:---|---:|---:|---:|---:|---:|
-| **Baseline (static)** | 12.73% | 0.61 | −39.74% | −3.3% | 0.49 |
-| **Alpha-Fade** (blend → SPY when rolling α turns negative) | **13.68%** | **0.66** | −40.22% | **−1.6%** | 0.57 |
-| **Vol-Targeting** (scale to a vol budget) | 10.18% | 0.64 | **−28.77%** | **−0.8%** | **0.65** |
+| **Baseline (static)** | 12.73% | 0.61 | -39.74% | -3.3% | 0.49 |
+| **Alpha-Fade** (blend toward SPY when rolling α turns negative) | **13.68%** | **0.66** | -40.22% | **-1.6%** | 0.57 |
+| **Vol-Targeting** (scale to a vol budget) | 10.18% | 0.64 | **-28.77%** | **-0.8%** | **0.65** |
 
-**Alpha-Fade** lifts both full-period return and Sharpe and roughly *halves* the post-2017 alpha drag; **Vol-Targeting** cuts maximum drawdown by ~11 points at a higher Sharpe and nearly eliminates the second-half drag. Honest caveat: even with Alpha-Fade the full-period FF5 alpha remains statistically insignificant (3.3%, p≈0.22) — the overlays *mitigate* the decay, they do not resurrect alpha. Detecting the decay and having a mechanism that responds to it is the point.
+Alpha-Fade lifts full-period return and Sharpe and roughly halves the post-2017 alpha drag; Vol-Targeting cuts the maximum drawdown by about 11 points and nearly removes the second-half drag. Even with Alpha-Fade the full-period five-factor alpha stays insignificant (3.3%, p about 0.22): the overlays mitigate the decay, they do not bring the alpha back.
 
----
+## How it works
 
-## Bias Mitigation Framework
+<p align="center"><img src=".github/readme/pipeline.svg" width="100%" alt="Pipeline: SEC-gated filings, fundamental ranks, walk-forward HMM regime, trading rules, five-factor attribution. No lookahead: ranks move only when a filing is public, and the HMM never sees day t."></p>
 
-This codebase enforces **four layers** of bias prevention to ensure historical results approximate real-time achievability.
+### Four layers of bias control
 
-### 1. Point-in-Time Fundamental Knowledge
-`rank_system_v2.py` triggers ranking re-evaluations strictly on SEC `acceptance_datetime` (`asof_date`), tracking exactly when reports reach the public domain. Fallback: `period_end + 60 days` — a conservative penalty preventing futuristic front-running.
+| Layer | Where | What it does |
+|---|---|---|
+| Point-in-time fundamentals | `rank_system_v2.py` | rankings change only at SEC `acceptance_datetime` (`asof_date`); the fallback is period end plus 60 days, a conservative penalty |
+| Walk-forward regimes | `regime_detector.py` | the HMM trains on `spy.loc[:t-1]` only; scaler, parameters and label mapping all fit inside the window; trailing prediction, never full-path Viterbi |
+| Survivorship | `regime_aware_backtest.py` | a held position with 20 consecutive missing prices is liquidated at -30% from its last price, covering delistings and bankruptcies |
+| Regime-specific costs | `config.py` | spreads widen with stress, from 10/12 bps in a bull regime to 80/100 bps in a crisis |
 
-### 2. Walk-Forward Regime Detection
-`regime_detector.py` trains the HMM exclusively on `spy.loc[:t-1]`. The scaler statistics, HMM parameters, and regime label mappings are all fit within the walk-forward window. No Viterbi full-path decoding — only trailing prediction.
+### Ranking engine (`rank_system_v2.py`)
 
-### 3. Survivorship Bias Handling
-`regime_aware_backtest.py` monitors held positions for consecutive NaN price days. After 20 consecutive missing days, the position is force-liquidated at a **-30% penalty** from the last known price — addressing delistings and bankruptcies.
-
-### 4. Regime-Specific Transaction Costs
-Spreads scale with market stress: 80/100 bps (crisis) → 10/12 bps (bull). This reflects real market microstructure — spreads widen during stress.
-
----
-
-## Strategy Mechanics
-
-### Ranking Engine (`rank_system_v2.py`)
-
-Identifies top companies by evaluating 4 fundamental markers, each smoothed with a 4-period EWMA (α ≈ 0.4):
+Four fundamental markers, each smoothed by a 4-period EWMA (α about 0.4):
 
 | Weight | Factor | Formula | Rationale |
 |---:|:---|:---|:---|
-| 30% | **ROIC** | EBIT / Invested Capital | Operating efficiency pre-tax |
-| 25% | **Leverage Aversion** | 1/(D/E + 1) ∈ [0,1] | Core thesis — crisis resilience |
-| 25% | **FCF Margin** | (CFO − \|CapEx\|) / Revenue | Cash generation efficiency |
-| 20% | **Revenue Growth** | YoY revenue change | Business momentum |
+| 30% | **ROIC** | EBIT / invested capital | operating efficiency before tax |
+| 25% | **Leverage aversion** | 1 / (D/E + 1), in [0, 1] | the core thesis: crisis resilience |
+| 25% | **FCF margin** | (CFO - \|CapEx\|) / revenue | cash generation |
+| 20% | **Revenue growth** | year-on-year revenue change | business momentum |
 
-### Regime Execution (`regime_aware_backtest.py`)
+### Trading rules (`regime_aware_backtest.py`)
 
-```
-                 ┌─────────────────────────┐
-                 │   SEC Filing Arrives     │
-                 │   (asof_date gate)       │
-                 └──────────┬──────────────┘
-                            │
-                 ┌──────────▼──────────────┐
-                 │   Recompute PIT         │
-                 │   Rankings (EWMA)       │
-                 └──────────┬──────────────┘
-                            │
-              ┌─────────────┼─────────────┐
-              ▼             ▼             ▼
-        ┌──────────┐ ┌──────────┐ ┌──────────┐
-        │ Rank Drop│ │ Top-N    │ │ Rank     │
-        │ Liq/Trim │ │ Rebalance│ │ Jump     │
-        └──────────┘ └──────────┘ └──────────┘
-                            │
-              ┌─────────────▼─────────────┐
-              │   Crisis/Bear Regime?     │
-              │   → Panic-Buy Overlay     │
-              │   (drawdown + rank check) │
-              └───────────────────────────┘
-```
+A new filing triggers a point-in-time re-rank. Then:
 
-- **Rank >18**: Full liquidation
-- **Rank 15–18**: 50% trim per rank lost (only on rank *change*)
-- **Rank jump ≥15**: $200K additional capital
-- **Rank jump ≥25**: $500K additional capital
-- **Crisis dip-buy**: 20% capital increase on -10% drawdown + retained rank
+- **Rank above 18:** full liquidation.
+- **Rank 15 to 18:** trim 50% per rank lost (only when the rank changes).
+- **Rank jump of 15 or more:** add $200K; **25 or more:** add $500K.
+- **Crisis dip-buy:** in a crisis or bear regime, add 20% capital on a -10% drawdown if the rank holds.
 
-### Regime Distribution
-
-| Regime | Days | % of Backtest |
+| Regime | Days | Share of backtest |
 |:---|---:|---:|
 | Bull | 2,004 | 44.2% |
 | Normal | 1,232 | 27.2% |
 | Bear | 819 | 18.1% |
 | Crisis | 476 | 10.5% |
 
----
+## Quick start
 
-## Architecture
-
-```
-Regime-Aware-Factor-Backtest/
-├── config.py                    # All tunable parameters (254 lines, fully documented)
-├── rank_system_v2.py            # PIT fundamental ranking engine
-├── regime_detector.py           # Walk-forward HMM (4 regimes, volatility-sorted)
-├── regime_aware_backtest.py     # Main backtest engine (1,500 lines)
-├── adaptive_engine.py           # Drawdown manager, alpha fade, WF optimizer
-├── options_hedge.py             # Regime-conditional put spread overlay (synthetic BS)
-├── run_experiments.py           # Batch experiment runner
-├── requirements.txt             # Dependencies
-├── historical_data/             # Parquet fundamentals from chrono-fund engine
-│   ├── statements_income.parquet
-│   ├── statements_balance.parquet
-│   ├── statements_cashflow.parquet
-│   └── filings.parquet          # SEC acceptance_datetime lookup
-├── results/                     # Output charts, trade logs, metrics
-│   ├── backtest_results.png
-│   ├── drawdown_analysis.png
-│   ├── trading_analysis.png
-│   ├── metrics.json             # Machine-readable full results
-│   ├── daily_history.csv
-│   ├── trade_log.csv
-│   ├── fee_log.csv
-│   ├── hedge_log.csv
-│   └── hedge_daily.csv
-├── price_data.parquet           # Cached Yahoo Finance prices
-├── ff5_data.parquet             # Cached Fama-French 5-Factor data
-└── vix_rf_cache.parquet         # Cached VIX/SPY/RF for synthetic pricing
+```bash
+git clone https://github.com/tanishhky/Regime-Aware-Factor-Backtest.git
+cd Regime-Aware-Factor-Backtest
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python regime_aware_backtest.py      # uses cached rankings and prices
 ```
 
-### Module Dependency Graph
+Output goes to `results/`: charts, the trade log, daily history and `metrics.json` with the full five-factor attribution.
 
-```
-config.py ◄──────────────────────────────┐
-    ▲                                    │
-    │                                    │
-rank_system_v2.py                        │
-    ▲                                    │
-    │                                    │
-regime_detector.py                       │
-    ▲                                    │
-    │          ┌───────────────────┐     │
-    │          │ adaptive_engine.py│─────┘
-    │          └────────┬──────────┘
-    │                   │
-    │          ┌────────▼──────────┐
-    └──────────┤ regime_aware_     │
-               │ backtest.py       │
-    ┌──────────┤ (main entry)      │
-    │          └───────────────────┘
-    │
-    ▼
-options_hedge.py
+```python
+# config.py: the parameters that matter most
+INITIAL_CAPITAL         = 500_000_000   # starting capital
+TOP_N_INVEST            = 10            # portfolio concentration
+N_REGIMES               = 4             # HMM states
+REGIME_TRAIN_WINDOW     = 756           # about 3 years of rolling HMM training
+FALLBACK_REPORTING_LAG  = 60            # conservative point-in-time fallback (days)
+DELISTING_RETURN        = -0.30         # assumed delisting loss
+MANAGEMENT_FEE_ANNUAL   = 0.02          # 2% a year
+PERFORMANCE_FEE_RATE    = 0.15          # 15% of profits above the high-water mark
 ```
 
----
+### Optional overlays
 
-## Optional Overlays
-
-All overlays are behind config flags for clean A/B testing. Set any to `True` in `config.py`:
+All behind config flags for clean A/B tests; set any to `True` in `config.py`.
 
 | Overlay | Flag | Description |
 |:---|:---|:---|
-| **Options Hedge** | `ENABLE_OPTIONS_HEDGE` | Regime-conditional put spread overlay using VIX-based synthetic BS pricing |
-| **Drawdown Scaling** | `ENABLE_DRAWDOWN_SCALING` | Reduce exposure proportionally as drawdown deepens |
-| **Alpha Fade** | `ENABLE_ALPHA_FADE` | Blend toward passive SPY when rolling 12-month alpha turns negative |
-| **Adaptive Weights** | `ENABLE_ADAPTIVE_WEIGHTS` | Walk-forward re-optimization of scoring weights |
-| **Vol Targeting** | `ENABLE_VOL_TARGETING` | Scale exposure to maintain target annualized volatility |
-| **Trailing Stops** | `ENABLE_TRAILING_STOPS` | Regime-specific trailing stop-losses per position |
-| **Benchmark Blend** | `ENABLE_BENCHMARK_BLEND` | Static strategy/SPY blend (configurable ratio) |
+| Options hedge | `ENABLE_OPTIONS_HEDGE` | regime-conditional put-spread overlay priced with VIX-based synthetic Black-Scholes |
+| Drawdown scaling | `ENABLE_DRAWDOWN_SCALING` | cut exposure as the drawdown deepens |
+| Alpha fade | `ENABLE_ALPHA_FADE` | blend toward SPY when rolling 12-month alpha turns negative |
+| Adaptive weights | `ENABLE_ADAPTIVE_WEIGHTS` | walk-forward re-optimization of the scoring weights |
+| Vol targeting | `ENABLE_VOL_TARGETING` | scale exposure to a target annualized volatility |
+| Trailing stops | `ENABLE_TRAILING_STOPS` | regime-specific trailing stop-losses per position |
+| Benchmark blend | `ENABLE_BENCHMARK_BLEND` | static strategy and SPY blend |
 
----
-
-## Quick Start
-
-```bash
-# Clone
-
-![tests](https://github.com/tanishhky/Regime-Aware-Factor-Backtest/actions/workflows/tests.yml/badge.svg)
-git clone https://github.com/tanishhky/Regime-Aware-Factor-Backtest.git
-cd Regime-Aware-Factor-Backtest
-
-# Setup
-python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-
-# Run (uses cached rankings + prices for fast iteration)
-python regime_aware_backtest.py
-```
-
-Output is written to `results/` including charts, trade log, daily history, and `metrics.json` with full FF5 attribution.
-
-### Key Configuration
-
-```python
-# config.py — most impactful parameters
-INITIAL_CAPITAL         = 500_000_000   # Starting capital
-TOP_N_INVEST            = 10            # Portfolio concentration
-N_REGIMES               = 4             # HMM states
-REGIME_TRAIN_WINDOW     = 756           # ~3 years rolling HMM
-FALLBACK_REPORTING_LAG  = 60            # Conservative PIT fallback (days)
-DELISTING_RETURN        = -0.30         # Assumed delisting loss
-MANAGEMENT_FEE_ANNUAL   = 0.02          # 2% PA
-PERFORMANCE_FEE_RATE    = 0.15          # 15% of profits above HWM
-```
-
----
-
-## Known Limitations
-
-- **Alpha concentration**: Statistically significant alpha is in the 2008–2017 period. Second-half alpha does not reach significance, suggesting leverage-aversion premium compression.
-- **Parameter count**: ~15 tunable parameters selected on a single historical path. No formal sensitivity analysis.
-- **Concentrated portfolio**: 10 stocks carry meaningful idiosyncratic risk.
-- **SMB exposure**: Positive small-cap loading (0.18) means part of outperformance comes from size factor.
-- **Universe limitation**: Rankings are computed over tickers in the fundamental dataset, which may have partial survivorship bias in the screening universe (though held-position delistings are handled).
-- **HMM instability**: 4 regimes × 4 features = ~48 parameters on 756 training observations.
-- **Options hedge**: Portfolio-level SPY puts, not single-stock. Idiosyncratic blowups are not hedged.
-
----
-
-## Working Paper
-
-A short write-up of this study is in the repository as a working paper
-(`paper/paper_regime_aware_backtest.pdf`; not peer reviewed).
-
----
-
-## Dependencies
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```
-pandas, numpy, yfinance, matplotlib, hmmlearn, scikit-learn,
-statsmodels, pandas-datareader, scipy, tqdm
+Regime-Aware-Factor-Backtest/
+├── config.py                    all tunable parameters, documented
+├── rank_system_v2.py            point-in-time fundamental ranking engine
+├── regime_detector.py           walk-forward HMM (4 regimes, volatility-sorted)
+├── regime_aware_backtest.py     main backtest engine (entry point)
+├── adaptive_engine.py           drawdown manager, alpha fade, walk-forward optimizer
+├── options_hedge.py             regime-conditional put-spread overlay
+├── run_experiments.py           batch experiment runner
+├── historical_data/             Parquet fundamentals from the ChronoFund engine
+│   ├── statements_income.parquet
+│   ├── statements_balance.parquet
+│   ├── statements_cashflow.parquet
+│   └── filings.parquet          SEC acceptance_datetime lookup
+├── results/                     charts, trade logs, metrics.json
+├── price_data.parquet           cached prices
+├── ff5_data.parquet             cached Fama-French five factors
+└── vix_rf_cache.parquet         cached VIX, SPY and risk-free rate
 ```
+
+`config.py` feeds every module; `regime_aware_backtest.py` imports the ranking engine, the regime detector, the adaptive engine and the options hedge.
+
+</details>
+
+## Known limitations
+
+- **Alpha concentration:** the significant alpha is in 2008-2017; the second half does not reach significance, consistent with compression of the leverage-aversion premium.
+- **Parameter count:** about 15 tunable parameters chosen on a single historical path, with no formal sensitivity analysis.
+- **Concentration:** 10 stocks carry meaningful idiosyncratic risk.
+- **Size exposure:** the positive SMB loading (0.18) means part of the outperformance is the size factor.
+- **Universe:** rankings cover the tickers in the fundamental dataset, which may carry partial survivorship bias in screening (held-position delistings are handled).
+- **HMM instability:** 4 regimes and 4 features give about 48 parameters on 756 training observations.
+- **Options hedge:** portfolio-level SPY puts, not single-stock; idiosyncratic blowups are not hedged.
+
+## Working paper
+
+A short write-up of this study is in the repository as a working paper (`paper/paper_regime_aware_backtest.pdf`; not peer reviewed).
+
+Dependencies: pandas, numpy, yfinance, matplotlib, hmmlearn, scikit-learn, statsmodels, pandas-datareader, scipy, tqdm.
+
+<br>
+
+<p align="center"><sub>Tanishk Yadav · MS Financial Engineering, New York University · <a href="https://www.tanishkyadav.me">tanishkyadav.me</a><br>Research software, not investment advice.</sub></p>
